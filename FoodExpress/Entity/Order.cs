@@ -12,6 +12,8 @@ public class Order
     private string _status = "Placed";
     private DateTime _orderDate;
 
+    public const int DefaultMaxDeliveryMinutes = 60;
+
     public Order(
         int orderID,
         Customer customer,
@@ -249,16 +251,18 @@ public class Order
     {
         DeliveredAt = deliveredAt;
     }
-    
-    public void CheckDeliveryTimeout(DateTime currentTime)
+
+    public void CheckDeliveryTimeout(
+        DateTime currentTime,
+        int maxDeliveryMinutes = DefaultMaxDeliveryMinutes)
     {
         if (Status == "Delivered" || Status == "Cancelled")
             return;
 
-        if (currentTime - OrderDate > TimeSpan.FromMinutes(40))
+        if (currentTime - OrderDate > TimeSpan.FromMinutes(maxDeliveryMinutes))
         {
             throw new DeliveryTimeoutException(
-                "Delivery exceeded the maximum allowed time of 40 minutes.");
+                $"Delivery exceeded the maximum allowed time of {maxDeliveryMinutes} minutes.");
         }
     }
 

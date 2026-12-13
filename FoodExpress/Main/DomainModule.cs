@@ -430,6 +430,16 @@ public class DomainModule
                 return;
             }
 
+            try
+            {
+                order.CheckDeliveryTimeout(DateTime.Now);
+            }
+            catch (DeliveryTimeoutException ex)
+            {
+                Console.WriteLine(
+                    $"\nSLA Warning (Escalated to dispatcher): {ex.Message}");
+            }
+
             int riderID = order.Rider?.RiderID ?? 0;
 
             _database.OrderService.MarkOrderDelivered(orderID);

@@ -367,9 +367,9 @@ public class FoodExpressTestCases
         Assert.That(order.Status, Is.EqualTo("Placed"));
     }
 
-    // TC06: Order delivery timeout (more than 40 minutes).
+    // TC06: Order delivery timeout (more than 60 minutes).
     [Test]
-    public void TC06_OrderPast40Minutes_ShouldThrowDeliveryTimeoutException()
+    public void TC06_OrderPast60Minutes_ShouldThrowDeliveryTimeoutException()
     {
         Customer customer = new(
             "Test", "Customer", "9876543233", "Test Address");
@@ -379,7 +379,7 @@ public class FoodExpressTestCases
 
         Order order = new(
             1, customer, restaurant, null,
-            "Preparing", DateTime.Now.AddMinutes(-41), 0);
+            "Preparing", DateTime.Now.AddMinutes(-61), 0);
 
         DeliveryTimeoutException exception =
             Assert.Throws<DeliveryTimeoutException>(
@@ -388,11 +388,11 @@ public class FoodExpressTestCases
         Assert.That(
             exception.Message,
             Is.EqualTo(
-                "Delivery exceeded the maximum allowed time of 40 minutes."));
+                "Delivery exceeded the maximum allowed time of 60 minutes."));
     }
 
     [Test]
-    public void TC06_OrderWithin40Minutes_ShouldNotThrowException()
+    public void TC06_OrderWithin60Minutes_ShouldNotThrowException()
     {
         Customer customer = new(
             "Test", "Customer", "9876543232", "Test Address");
@@ -402,7 +402,7 @@ public class FoodExpressTestCases
 
         Order order = new(
             1, customer, restaurant, null,
-            "Preparing", DateTime.Now.AddMinutes(-39), 0);
+            "Preparing", DateTime.Now.AddMinutes(-59), 0);
 
         Assert.DoesNotThrow(
             () => order.CheckDeliveryTimeout(DateTime.Now));
@@ -419,7 +419,7 @@ public class FoodExpressTestCases
 
         Order order = new(
             1, customer, restaurant, null,
-            "Delivered", DateTime.Now.AddMinutes(-60), 100);
+            "Delivered", DateTime.Now.AddMinutes(-90), 100);
 
         Assert.DoesNotThrow(
             () => order.CheckDeliveryTimeout(DateTime.Now));
