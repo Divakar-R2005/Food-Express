@@ -1,0 +1,11 @@
+﻿RiderID,FirstName,LastName,VehicleType,Status
+1,Ramesh,Babu,Bike,Available
+2,Suresh,Kannan,Scooter,Available
+3,Naveen,Raj,Bike,Busy
+4,Imran,Khan,Bike,Available
+5,Manoj,Kumar,Scooter,Offline
+6,Sathish,Vel,Bike,Available
+7,Bala,Murugan,Bike,Busy
+8,Ajay,Singh,Scooter,Available
+9,Prakash,Rao,Bike,Offline
+10,Hari,Krishnan,Scooter,Available

@@ -1,0 +1,11 @@
+﻿RestaurantID,Name,Cuisine,City,CapacityPerHour
+1,Spice Route,Indian,Chennai,40
+2,Burger Barn,American,Coimbatore,35
+3,Pasta Point,Italian,Chennai,25
+4,Green Bowl,Healthy,Coimbatore,30
+5,Dragon Wok,Chinese,Kochi,32
+6,Tandoori Tales,North Indian,Chennai,28
+7,Cafe Corner,Cafe,Coimbatore,20
+8,Pizza Plaza,Italian,Madurai,38
+9,Sushi Street,Japanese,Pune,18
+10,Dosa Delight,South Indian,Chennai,45

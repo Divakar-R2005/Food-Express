@@ -1,0 +1,31 @@
+﻿ItemID,RestaurantID,ItemName,Price
+1,1,Chicken Biryani,220
+2,1,Veg Biryani,160
+3,1,Paneer Butter Masala,190
+4,2,Classic Burger,180
+5,2,Cheese Burger,210
+6,2,French Fries,90
+7,3,Alfredo Pasta,240
+8,3,Arrabbiata Pasta,220
+9,3,Garlic Bread,100
+10,4,Quinoa Bowl,210
+11,4,Grilled Veg Salad,170
+12,4,Protein Bowl,250
+13,5,Veg Fried Rice,160
+14,5,Chicken Noodles,210
+15,5,Manchurian,190
+16,6,Butter Chicken,260
+17,6,Paneer Tikka,210
+18,6,Naan,45
+19,7,Cold Coffee,120
+20,7,Veg Sandwich,140
+21,7,Brownie,100
+22,8,Margherita Pizza,280
+23,8,Farmhouse Pizza,340
+24,8,Garlic Knots,120
+25,9,California Roll,320
+26,9,Veg Sushi,280
+27,9,Miso Soup,110
+28,10,Masala Dosa,120
+29,10,Ghee Roast,160
+30,10,Idli Vada Combo,100
