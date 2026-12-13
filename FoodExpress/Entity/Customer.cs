@@ -58,4 +58,9 @@ public class Customer : Person
 
         OrderHistory.Add(order);
     }
+
+    public override string GetRoleSummary()
+    {
+        return $"[Customer #{CustomerID}] {GetFullName()} | Phone: {Phone} | Address: {Address}";
+    }
 }

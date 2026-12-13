@@ -29,6 +29,7 @@ public class DomainModule
             Console.WriteLine("6. Cancel Order");
             Console.WriteLine("7. Process Payment");
             Console.WriteLine("8. Refund Payment");
+            Console.WriteLine("9. View Platform Participants");
             Console.WriteLine("0. Back to Main Menu");
             Console.Write("\nEnter your choice: ");
 
@@ -64,6 +65,10 @@ public class DomainModule
 
                 case "8":
                     RefundPayment();
+                    break;
+
+                case "9":
+                    DisplayPlatformParticipants();
                     break;
 
                 case "0":
@@ -606,6 +611,33 @@ public class DomainModule
         catch (Exception ex)
         {
             Console.WriteLine($"\nRefund failed: {ex.Message}");
+        }
+    }
+
+    private void DisplayPlatformParticipants()
+    {
+        try
+        {
+            List<Person> people = new();
+            people.AddRange(_database.CustomerService.GetAllCustomers());
+            people.AddRange(_database.RiderService.GetAllRiders());
+
+            if (people.Count == 0)
+            {
+                Console.WriteLine("\nNo customers or riders found.");
+                return;
+            }
+
+            Console.WriteLine("\n========== PLATFORM PARTICIPANTS ==========");
+
+            foreach (Person person in people)
+            {
+                Console.WriteLine(person.GetRoleSummary());
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"\nUnable to load participants: {ex.Message}");
         }
     }
 

@@ -1,4 +1,3 @@
-
 namespace FoodExpress.Entity;
 
 public abstract class Person
@@ -58,4 +57,6 @@ public abstract class Person
     {
         return $"{FirstName} {LastName}";
     }
+
+    public abstract string GetRoleSummary();
 }

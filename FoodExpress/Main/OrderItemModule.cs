@@ -1,4 +1,3 @@
-
 using FoodExpress.Entity;
 using FoodExpress.Util;
 
@@ -79,6 +78,13 @@ public class OrderItemModule
 
             Order order = _database.OrderService.GetOrderById(orderID);
 
+            if (order.Status != "Placed")
+            {
+                Console.WriteLine(
+                    $"Cannot add items because order status is '{order.Status}'. Only 'Placed' orders can be updated.");
+                return;
+            }
+
             List<MenuItem> menuItems =
                 _database.MenuItemService.GetMenuItemsByRestaurant(
                     order.Restaurant.RestaurantID);
@@ -124,11 +130,13 @@ public class OrderItemModule
 
             _database.OrderItemService.AddOrderItem(orderItem);
 
+            Order updatedOrder = _database.OrderService.GetOrderById(orderID);
+
             Console.WriteLine(
                 $"\nOrder item added successfully! Order Item ID: {orderItem.OrderItemID}");
 
             Console.WriteLine(
-                $"Updated Order Total: {order.CalculateTotal() + selectedItem.Price * quantity:C}");
+                $"Updated Order Total: {updatedOrder.TotalAmount:C}");
         }
         catch (Exception ex)
         {
@@ -227,15 +235,29 @@ public class OrderItemModule
             OrderItem item =
                 _database.OrderItemService.GetOrderItemById(orderItemID);
 
-            Console.WriteLine(
-                $"Current Quantity: {item.Quantity}");
+            Order order =
+                _database.OrderService.GetOrderById(item.OrderID);
+
+            if (order.Status != "Placed")
+            {
+                Console.WriteLine(
+                    $"Cannot update items because order status is '{order.Status}'. Only 'Placed' orders can be updated.");
+                return;
+            }
+
+            Console.WriteLine($"Current Quantity: {item.Quantity}");
 
             Console.Write("Enter New Quantity: ");
             item.Quantity = ReadPositiveInt();
 
             _database.OrderItemService.UpdateOrderItem(item);
 
+            Order updatedOrder =
+                _database.OrderService.GetOrderById(item.OrderID);
+
             Console.WriteLine("Order item updated successfully.");
+            Console.WriteLine(
+                $"Updated Order Total: {updatedOrder.TotalAmount:C}");
         }
         catch (Exception ex)
         {
@@ -253,9 +275,27 @@ public class OrderItemModule
             Console.Write("Enter Order Item ID: ");
             int orderItemID = ReadPositiveInt();
 
+            OrderItem item =
+                _database.OrderItemService.GetOrderItemById(orderItemID);
+
+            Order order =
+                _database.OrderService.GetOrderById(item.OrderID);
+
+            if (order.Status != "Placed")
+            {
+                Console.WriteLine(
+                    $"Cannot delete items because order status is '{order.Status}'. Only 'Placed' orders can be updated.");
+                return;
+            }
+
             _database.OrderItemService.DeleteOrderItem(orderItemID);
 
+            Order updatedOrder =
+                _database.OrderService.GetOrderById(item.OrderID);
+
             Console.WriteLine("Order item deleted successfully.");
+            Console.WriteLine(
+                $"Updated Order Total: {updatedOrder.TotalAmount:C}");
         }
         catch (Exception ex)
         {

@@ -125,4 +125,9 @@ public class Rider : Person
         Status = "Available";
         AvailableSince = DateTime.Now;
     }
+
+    public override string GetRoleSummary()
+    {
+        return $"[Rider #{RiderID}] {GetFullName()} | Vehicle: {VehicleType} | Status: {Status}";
+    }
 }
